@@ -86,7 +86,7 @@ export class EmployeeComponent {
 
       next: () => {
 
-        alert('Employee Details Updated Successfully');
+        alert('Employee Updated Successfully');
 
         this.getEmployees();
 
