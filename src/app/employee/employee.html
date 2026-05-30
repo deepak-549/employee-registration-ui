@@ -1,0 +1,220 @@
+<div class="container mt-5">
+
+  <div class="card p-4 shadow">
+
+    <h2 class="text-center mb-4">
+      Employee Registration Form
+    </h2>
+
+    <form #empForm="ngForm">
+
+      <!-- Employee ID -->
+      <label>Employee ID</label>
+      <input
+        type="number"
+        class="form-control"
+        name="id"
+        required
+        min="1"
+        [(ngModel)]="employee.id"
+        #id="ngModel">
+
+      <div class="text-danger" *ngIf="id.invalid && id.touched">
+        Employee ID is required.
+      </div>
+
+      <!-- Name -->
+      <label class="mt-3">Name</label>
+      <input
+        type="text"
+        class="form-control"
+        name="name"
+        required
+        minlength="3"
+        pattern="^[A-Za-z ]+$"
+        [(ngModel)]="employee.name"
+        #name="ngModel">
+
+      <div class="text-danger" *ngIf="name.invalid && name.touched">
+        Enter valid name (minimum 3 letters).
+      </div>
+
+      <!-- Email -->
+      <label class="mt-3">Email</label>
+      <input
+        type="email"
+        class="form-control"
+        name="email"
+        required
+        email
+        [(ngModel)]="employee.email"
+        #email="ngModel">
+
+      <div class="text-danger" *ngIf="email.invalid && email.touched">
+        Enter valid email.
+      </div>
+
+      <!-- Mobile -->
+      <label class="mt-3">Mobile Number</label>
+      <input
+        type="text"
+        class="form-control"
+        name="mobile"
+        required
+        pattern="^[6-9][0-9]{9}$"
+        maxlength="10"
+        [(ngModel)]="employee.mobile"
+        #mobile="ngModel">
+
+      <div class="text-danger" *ngIf="mobile.invalid && mobile.touched">
+        Enter valid 10 digit mobile number.
+      </div>
+
+      <!-- Department -->
+      <label class="mt-3">Department</label>
+      <input
+        type="text"
+        class="form-control"
+        name="department"
+        required
+        minlength="2"
+        [(ngModel)]="employee.department"
+        #department="ngModel">
+
+      <div class="text-danger" *ngIf="department.invalid && department.touched">
+        Department is required.
+      </div>
+
+      <!-- Designation -->
+      <label class="mt-3">Designation</label>
+      <input
+        type="text"
+        class="form-control"
+        name="designation"
+        required
+        minlength="2"
+        [(ngModel)]="employee.designation"
+        #designation="ngModel">
+
+      <div class="text-danger" *ngIf="designation.invalid && designation.touched">
+        Designation is required.
+      </div>
+
+      <!-- Address -->
+      <label class="mt-3">Address</label>
+      <textarea
+        class="form-control"
+        name="address"
+        required
+        minlength="10"
+        [(ngModel)]="employee.address"
+        #address="ngModel">
+      </textarea>
+
+      <div class="text-danger" *ngIf="address.invalid && address.touched">
+        Address must be at least 10 characters.
+      </div>
+
+      <!-- Password -->
+      <label class="mt-3">Password</label>
+      <input
+        type="password"
+        class="form-control"
+        name="password"
+        required
+        pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$"
+        [(ngModel)]="employee.password"
+        #password="ngModel">
+
+      <div class="text-danger" *ngIf="password.invalid && password.touched">
+        Password must contain:
+        <ul>
+          <li>1 Capital Letter</li>
+          <li>1 Small Letter</li>
+          <li>1 Number</li>
+          <li>1 Special Character</li>
+          <li>Minimum 8 Characters</li>
+        </ul>
+      </div>
+
+      <div class="d-flex justify-content-between mt-4">
+
+       <button
+  type="button"
+  class="btn btn-info"
+  (click)="getEmployees()">
+  Show Employees
+</button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="empForm.invalid"
+          (click)="saveEmployee()">
+          Submit
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <div class="card mt-5 p-3 shadow">
+
+    <h3>Employee List</h3>
+
+    <table class="table table-bordered table-hover">
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Dept</th>
+          <th>Designation</th>
+          <th>Address</th>
+          <th>Password</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let emp of employeeList">
+
+          <td>{{emp.id}}</td>
+          <td>{{emp.name}}</td>
+          <td>{{emp.email}}</td>
+          <td>{{emp.mobile}}</td>
+          <td>{{emp.department}}</td>
+          <td>{{emp.designation}}</td>
+          <td>{{emp.address}}</td>
+          <td>{{emp.password}}</td>
+
+          <td>
+
+            <button
+  class="btn btn-warning btn-sm me-2"
+  (click)="editEmployee(emp)">
+  Edit
+</button>
+
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="deleteEmployee(emp.id)">
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
